@@ -1,0 +1,9 @@
+schema: '2.0'
+stages:
+  sup:
+    cmd: bash --noprofile --norc -c "echo sup > lol.txt"
+    outs:
+    - path: lol.txt
+      hash: md5
+      md5: 953755708db864f0dba54a78c8dca344
+      size: 4

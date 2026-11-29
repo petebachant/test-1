@@ -1,0 +1,8 @@
+stages:
+  sup:
+    cmd: bash --noprofile --norc -c "echo sup > lol.txt"
+    deps: []
+    outs:
+      - lol.txt
+    desc: Automatically generated from the 'sup' stage in calkit.yaml. Changes
+      made here will be overwritten.

@@ -1,3 +1,12 @@
 # yaml-language-server: $schema=https://docs.calkit.org/schemas/calkit.json
 name: sub1
 title: Sub1
+
+pipeline:
+  stages:
+    sup:
+      kind: shell-command
+      environment: _system
+      command: echo sup > lol.txt
+      outputs:
+        - lol.txt

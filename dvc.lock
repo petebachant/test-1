@@ -261,8 +261,8 @@ stages:
       nfiles: 2
     - path: calkit.yaml
       hash: md5
-      md5: 53de72f62a287f35106a54fb72dcddd9
-      size: 7743
+      md5: 0d65e940383ae95ce43be01c41cff8e1
+      size: 7787
     - path: docs/my-markdown/main.md
       hash: md5
       md5: 8fd9b10b7e8b48e911837794251e11d9

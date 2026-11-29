@@ -1,0 +1,20 @@
+{
+  "sup": {
+    "start_time": "2026-11-29T18:32:45.861000",
+    "end_time": "2026-11-29T18:32:45.916000",
+    "git_rev": "c1b1a66ce1209151c472b7dbca21248b011436a3",
+    "git_dirty": true,
+    "dvc_lock_hash": "sha256:4f74b2562bac0c2bb20388ecf8f874686e6fcab46e2641310e7dd89cf46320c0",
+    "calkit_version": "0.53.2.dev38+gdb39b0a3b",
+    "calkit_git_rev": "db39b0a3bda9fdc565eb87c161badd3c3912d872",
+    "system": {
+      "machine_id": "33C4DDA7-7423-5B6A-B86F-EA6859EB058E",
+      "os": "Darwin",
+      "os_version": "27.2.0",
+      "machine": "arm64",
+      "processor": "arm",
+      "cpu_count": 10,
+      "memory_gb": 64.0
+    }
+  }
+}
