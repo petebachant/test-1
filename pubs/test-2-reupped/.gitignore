@@ -52,3 +52,4 @@
 *.xdv
 /calkit.sty
 # <<< calkit latex aux files <<<
+/main.pdf
