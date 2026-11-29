@@ -130,6 +130,10 @@ stages:
     deps:
       - caltech-thesis/main.tex
       - .calkit/env-locks/tex
+      - caltech-thesis/caltech.png
+      - caltech-thesis/caltech_thesis.cls
+      - caltech-thesis/example.bib
+      - caltech-thesis/ownpubs.bib
     outs:
       - caltech-thesis/main.pdf
     desc: Automatically generated from the 'build-caltech-thesis' stage in
