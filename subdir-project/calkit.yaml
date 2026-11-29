@@ -1,1 +1,6 @@
 # yaml-language-server: $schema=https://docs.calkit.org/schemas/calkit.json
+name: test1-subdir-project
+owner: petebachant
+title: Test 1 subdir
+description: Pretty cool
+hub: localhost
