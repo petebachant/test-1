@@ -18,8 +18,8 @@ stages:
       size: 494
     - path: paper/calkit.sty
       hash: md5
-      md5: 10ffef22e49fe27299faf1b4b7fe4b13
-      size: 12674
+      md5: 0afb5ab4ec230571c7b8596e570a019a
+      size: 18965
     - path: paper/figures
       hash: md5
       md5: d0b90c0e6a4a259c649b33d12fffcbd4.dir
@@ -422,8 +422,8 @@ stages:
       size: 162
     - path: pubs/test-2-reupped/calkit.sty
       hash: md5
-      md5: 10ffef22e49fe27299faf1b4b7fe4b13
-      size: 12674
+      md5: 0afb5ab4ec230571c7b8596e570a019a
+      size: 18965
     - path: pubs/test-2-reupped/figures
       hash: md5
       md5: 82323be8c73b39eb98695ce12317e066.dir

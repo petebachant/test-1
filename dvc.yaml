@@ -161,7 +161,6 @@ stages:
       docs/my-markdown/main.pdf -e tex --no-check
     deps:
       - docs/my-markdown/main.md
-      - calkit.yaml
       - .calkit/env-locks/tex
     outs:
       - docs/my-markdown/main.pdf:
