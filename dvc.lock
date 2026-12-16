@@ -18,8 +18,8 @@ stages:
       size: 494
     - path: paper/calkit.sty
       hash: md5
-      md5: 0afb5ab4ec230571c7b8596e570a019a
-      size: 18965
+      md5: aec495c45b2ecd956b9cb2021cc51494
+      size: 19712
     - path: paper/figures
       hash: md5
       md5: d0b90c0e6a4a259c649b33d12fffcbd4.dir
@@ -422,8 +422,8 @@ stages:
       size: 162
     - path: pubs/test-2-reupped/calkit.sty
       hash: md5
-      md5: 0afb5ab4ec230571c7b8596e570a019a
-      size: 18965
+      md5: aec495c45b2ecd956b9cb2021cc51494
+      size: 19712
     - path: pubs/test-2-reupped/figures
       hash: md5
       md5: 82323be8c73b39eb98695ce12317e066.dir
@@ -450,3 +450,210 @@ stages:
       hash: md5
       md5: 9cdbc2eebf354acea20ad1d05abc7d5a
       size: 1230782
+  build-typst-paper:
+    cmd: calkit xenv -n typst --no-check -- typst compile --root . 
+      typst-paper/paper.typ typst-paper/paper.pdf
+    deps:
+    - path: data/calibration.csv
+      hash: md5
+      md5: 2de51fbe43873700ac41bd62c523df21
+      size: 29
+    - path: data/params.json
+      hash: md5
+      md5: 180139960d1894efd4263c9d84d443be
+      size: 81
+    - path: figures/fit.png
+      hash: md5
+      md5: be72242c3228aab37875de68fc6b6a9d
+      size: 49404
+    - path: figures/sine.png
+      hash: md5
+      md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
+      size: 55702
+    - path: pixi.lock
+      hash: md5
+      md5: eb1973c06c4d2914fe52d538f5775a41
+      size: 797
+    - path: results/fit.json
+      hash: md5
+      md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
+      size: 165
+    - path: typst-paper/paper.typ
+      hash: md5
+      md5: 7799e29e1b6631c2c75212cf186d979f
+      size: 2033
+    outs:
+    - path: typst-paper/paper.pdf
+      hash: md5
+      md5: d9b5882c19b0b0a5536f9c7411af124e
+      size: 124549
+  names-quarto:
+    cmd: calkit quarto render -e _system --no-check names/quarto/names.qmd --to 
+      html
+    deps:
+    - path: data/calibration.csv
+      hash: md5
+      md5: 2de51fbe43873700ac41bd62c523df21
+      size: 29
+    - path: data/params.json
+      hash: md5
+      md5: 180139960d1894efd4263c9d84d443be
+      size: 81
+    - path: figures/fit.png
+      hash: md5
+      md5: be72242c3228aab37875de68fc6b6a9d
+      size: 49404
+    - path: figures/sine.png
+      hash: md5
+      md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
+      size: 55702
+    - path: names/quarto/names.qmd
+      hash: md5
+      md5: bfca177b75b0d0650592633324089bf5
+      size: 786
+    - path: results/fit.json
+      hash: md5
+      md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
+      size: 165
+  names-myst:
+    cmd: calkit myst build -e _system --no-check names/myst -- --site
+    deps:
+    - path: data/calibration.csv
+      hash: md5
+      md5: 2de51fbe43873700ac41bd62c523df21
+      size: 29
+    - path: data/params.json
+      hash: md5
+      md5: 180139960d1894efd4263c9d84d443be
+      size: 81
+    - path: figures/fit.png
+      hash: md5
+      md5: be72242c3228aab37875de68fc6b6a9d
+      size: 49404
+    - path: figures/sine.png
+      hash: md5
+      md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
+      size: 55702
+    - path: names/myst/index.md
+      hash: md5
+      md5: 681d22e99d9053d70da3f928b261119d
+      size: 690
+    - path: names/myst/myst.yml
+      hash: md5
+      md5: 6a041bbedd5bdbb7a701f9db6a58e37f
+      size: 132
+    - path: results/fit.json
+      hash: md5
+      md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
+      size: 165
+    outs:
+    - path: names/myst/_build/site
+      hash: md5
+      md5: 41688d53e651a34efe8fd0271120dc47.dir
+      size: 239121
+      nfiles: 10
+  names-latex:
+    cmd: calkit latex build -e tex --no-check names/latex/main.tex
+    deps:
+    - path: .calkit/env-locks/tex
+      hash: md5
+      md5: 551b3ad9651bffcb5bacc673167d130f.dir
+      size: 2832
+      nfiles: 2
+    - path: data/calibration.csv
+      hash: md5
+      md5: 2de51fbe43873700ac41bd62c523df21
+      size: 29
+    - path: data/params.json
+      hash: md5
+      md5: 180139960d1894efd4263c9d84d443be
+      size: 81
+    - path: figures/fit.png
+      hash: md5
+      md5: be72242c3228aab37875de68fc6b6a9d
+      size: 49404
+    - path: figures/sine.png
+      hash: md5
+      md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
+      size: 55702
+    - path: names/latex/_calkit/values.tex
+      hash: md5
+      md5: 4c09337dccc8a328a1f2fd7a957c25ca
+      size: 1004
+    - path: names/latex/calkit.sty
+      hash: md5
+      md5: aec495c45b2ecd956b9cb2021cc51494
+      size: 19712
+    - path: names/latex/main.tex
+      hash: md5
+      md5: 39dbfb80b43ffbe661566610d5802b0f
+      size: 991
+    - path: results/fit.json
+      hash: md5
+      md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
+      size: 165
+    outs:
+    - path: names/latex/main.pdf
+      hash: md5
+      md5: a238a8cc415c90a79a9e447066b2ed1f
+      size: 155042
+  build-slides:
+    cmd: calkit quarto render -e _system --no-check slides/talk.qmd
+    deps:
+    - path: data/calibration.csv
+      hash: md5
+      md5: 2de51fbe43873700ac41bd62c523df21
+      size: 29
+    - path: data/params.json
+      hash: md5
+      md5: 180139960d1894efd4263c9d84d443be
+      size: 81
+    - path: figures/fit.png
+      hash: md5
+      md5: be72242c3228aab37875de68fc6b6a9d
+      size: 49404
+    - path: figures/sine.png
+      hash: md5
+      md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
+      size: 55702
+    - path: results/fit.json
+      hash: md5
+      md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
+      size: 165
+    - path: slides/talk.qmd
+      hash: md5
+      md5: fdb1306bfce5997b1deb524950418f5f
+      size: 634
+  build-poster:
+    cmd: calkit xenv -n typst --no-check -- typst compile --root . 
+      poster/poster.typ poster/poster.pdf
+    deps:
+    - path: data/calibration.csv
+      hash: md5
+      md5: 2de51fbe43873700ac41bd62c523df21
+      size: 29
+    - path: data/params.json
+      hash: md5
+      md5: 180139960d1894efd4263c9d84d443be
+      size: 81
+    - path: figures/fit.png
+      hash: md5
+      md5: be72242c3228aab37875de68fc6b6a9d
+      size: 49404
+    - path: pixi.lock
+      hash: md5
+      md5: eb1973c06c4d2914fe52d538f5775a41
+      size: 797
+    - path: poster/poster.typ
+      hash: md5
+      md5: dfaa0b8bee5082eb8c1a83f95529a889
+      size: 743
+    - path: results/fit.json
+      hash: md5
+      md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
+      size: 165
+    outs:
+    - path: poster/poster.pdf
+      hash: md5
+      md5: b2547dc99a2264f4fe1d854cee148c50
+      size: 60325

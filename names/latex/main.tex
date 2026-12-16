@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage{graphicx}
+\usepackage{siunitx}
+\usepackage{calkit}
+\title{Named and unnamed components in LaTeX}
+\begin{document}
+\maketitle
+
+By name, as \verb|calkit.yaml| declares it:
+the fit's slope is \ckvalue[.3f]{fit-slope},
+its intercept \ckvalue[.3f]{fit-intercept},
+and $R^2 = \ckvalue[.3f]{r2}$,
+from \ckvalue[,d]{n-points} points.
+
+By result name and key:
+the RMS error is \ckvalue[.2f]{fit-results}{rmse}.
+
+By path and key:
+the RMS error is \ckvalue[.2f]{results/fit.json}{rmse},
+and the slope \ckvalue[.3f]{results/fit.json}{fit.slope}.
+
+\begin{figure}[h]
+  \centering
+  \ckfigure[width=0.6\textwidth]{fit}
+  \caption{By name.}
+\end{figure}
+
+\begin{figure}[h]
+  \centering
+  \ckfigure[width=0.5\textwidth]{figures/sine.png}
+  \caption{By path.}
+\end{figure}
+
+\begin{table}[h]
+  \centering
+  \caption{By name.}
+  \cktable{calibration}
+\end{table}
+
+\begin{table}[h]
+  \centering
+  \caption{By path.}
+  \cktable{data/calibration.csv}
+\end{table}
+\end{document}

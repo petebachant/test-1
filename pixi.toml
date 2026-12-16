@@ -1,0 +1,16 @@
+[workspace]
+authors = ["Pete Bachant <petebachant@gmail.com>"]
+channels = ["conda-forge"]
+name = "test-1"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+
+[feature.typst.dependencies]
+typst = "*"
+
+[environments]
+typst = ["typst"]

@@ -1,0 +1,35 @@
+---
+title: Fitting a line to noisy data
+format: revealjs
+filters:
+  - at: pre-ast
+    path: calkit
+---
+
+## Setup
+
+- {{< ckvalue n-points ,d >}} points
+- Noise standard deviation {{< ckvalue noise .1f >}}
+
+## Fit
+
+Slope {{< ckvalue fit-slope .3f >}} by name,
+{{< ckvalue results/fit.json fit.slope .3f >}} by path;
+RMS error {{< ckvalue fit-results rmse .2f >}} by result name,
+$R^2 =$ {{< ckvalue r2 .3f >}}
+
+::: {#fig-fit .ckfigure src="fit"}
+The fit.
+:::
+
+## Sine, by path
+
+::: {#fig-sine .ckfigure src="figures/sine.png"}
+From the Julia notebook.
+:::
+
+## Calibration
+
+::: {#tbl-calibration .cktable src="calibration"}
+Offsets.
+:::

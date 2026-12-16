@@ -222,3 +222,12 @@ __marimo__/
 .calkit/markdown/docs/my-markdown/main.md/pdf/main.synctex.gz
 
 .DS_Store
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+
+names/latex/calkit.sty
+
+names/myst/_build/logs/
+
+names/myst/_build/templates/

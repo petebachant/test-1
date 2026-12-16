@@ -1,0 +1,7 @@
+version: 1
+project:
+  title: Named and unnamed components in MyST
+  plugins:
+    - _plugins/calkit.mjs
+site:
+  template: book-theme

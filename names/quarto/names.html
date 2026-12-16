@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Named and unnamed components in Quarto</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="names_files/libs/clipboard/clipboard.min.js"></script>
+<script src="names_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="names_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="names_files/libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="names_files/libs/quarto-html/popper.min.js"></script>
+<script src="names_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="names_files/libs/quarto-html/anchor.min.js"></script>
+<link href="names_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="names_files/libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="names_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="names_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="names_files/libs/bootstrap/bootstrap-d5fa03fb90ac27921a6d47853be462c0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="names_files/libs/quarto-contrib/calkit-provenance/provenance.js"></script>
+<style>
+details.ck-provenance{margin:-.25rem 0 1rem;font-size:.85em;
+  color:var(--bs-secondary-color,#6c757d)}
+details.ck-provenance>summary{cursor:pointer;display:inline-block;
+  list-style:none}
+details.ck-provenance>summary::-webkit-details-marker{display:none}
+details.ck-provenance>summary::before{content:"\25B8  "}
+details.ck-provenance[open]>summary::before{content:"\25BE  "}
+details.ck-provenance:not(.ck-ok)>summary,
+details.ck-provenance.ck-outdated>summary{color:#b35900;font-weight:600}
+details.ck-provenance[open]{
+  border-left:2px solid var(--bs-border-color,#dee2e6);padding-left:.75rem}
+.ck-value{cursor:pointer;border-bottom:1px dotted currentColor}
+button.ck-value{all:unset;cursor:pointer;
+  border-bottom:1px dotted currentColor}
+button.ck-value:focus-visible{outline:2px solid #0d6efd;outline-offset:2px}
+.ck-value:not(.ck-ok),.ck-value.ck-outdated{border-bottom-color:#b35900}
+.ck-flagged::after{content:"⚠";color:#b35900;font-size:.7em;
+  margin-left:.1em;vertical-align:super}
+.ck-popover{max-width:min(48rem,92vw);max-height:80vh;overflow:auto;
+  padding:1rem;border:1px solid var(--bs-border-color,#dee2e6);
+  border-radius:.375rem;font-size:.9em;
+  background:var(--bs-body-bg,Canvas);color:var(--bs-body-color,CanvasText)}
+.ck-popover table{border-collapse:collapse;margin-bottom:1rem}
+.ck-popover th,.ck-popover td{padding:.2rem .6rem;text-align:left;
+  border-bottom:1px solid var(--bs-border-color,#dee2e6)}
+.ck-provenance svg .nodeLabel,.ck-popover svg .nodeLabel{color:#1f1f1f}
+.ck-provenance svg .flowchart-link,.ck-popover svg .flowchart-link{
+  stroke:var(--bs-secondary-color,#6c757d)!important}
+.ck-provenance svg marker path,.ck-popover svg marker path{
+  fill:var(--bs-secondary-color,#6c757d)!important;
+  stroke:var(--bs-secondary-color,#6c757d)!important}
+</style>
+<style>
+details.ck-provenance{margin:-.25rem 0 1rem;font-size:.85em;
+  color:var(--bs-secondary-color,#6c757d)}
+details.ck-provenance>summary{cursor:pointer;display:inline-block;
+  list-style:none}
+details.ck-provenance>summary::-webkit-details-marker{display:none}
+details.ck-provenance>summary::before{content:"\25B8  "}
+details.ck-provenance[open]>summary::before{content:"\25BE  "}
+details.ck-provenance:not(.ck-ok)>summary,
+details.ck-provenance.ck-outdated>summary{color:#b35900;font-weight:600}
+details.ck-provenance[open]{
+  border-left:2px solid var(--bs-border-color,#dee2e6);padding-left:.75rem}
+.ck-value{cursor:pointer;border-bottom:1px dotted currentColor}
+button.ck-value{all:unset;cursor:pointer;
+  border-bottom:1px dotted currentColor}
+button.ck-value:focus-visible{outline:2px solid #0d6efd;outline-offset:2px}
+.ck-value:not(.ck-ok),.ck-value.ck-outdated{border-bottom-color:#b35900}
+.ck-flagged::after{content:"⚠";color:#b35900;font-size:.7em;
+  margin-left:.1em;vertical-align:super}
+.ck-popover{max-width:min(48rem,92vw);max-height:80vh;overflow:auto;
+  padding:1rem;border:1px solid var(--bs-border-color,#dee2e6);
+  border-radius:.375rem;font-size:.9em;
+  background:var(--bs-body-bg,Canvas);color:var(--bs-body-color,CanvasText)}
+.ck-popover table{border-collapse:collapse;margin-bottom:1rem}
+.ck-popover th,.ck-popover td{padding:.2rem .6rem;text-align:left;
+  border-bottom:1px solid var(--bs-border-color,#dee2e6)}
+.ck-provenance svg .nodeLabel,.ck-popover svg .nodeLabel{color:#1f1f1f}
+.ck-provenance svg .flowchart-link,.ck-popover svg .flowchart-link{
+  stroke:var(--bs-secondary-color,#6c757d)!important}
+.ck-provenance svg marker path,.ck-popover svg marker path{
+  fill:var(--bs-secondary-color,#6c757d)!important;
+  stroke:var(--bs-secondary-color,#6c757d)!important}
+</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Named and unnamed components in Quarto</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>By name, as <code>calkit.yaml</code> declares it: the fit’s slope is <span class="ck-value ck-incomplete ck-flagged" data-ck-popover="ck-value-1" data-ck-label="Where 2.518 came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv" title="⚠️ Incomplete provenance: origin not defined for data/calibration.csv">2.518</span>, its intercept <span class="ck-value ck-incomplete ck-flagged" data-ck-popover="ck-value-2" data-ck-label="Where 0.883 came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv" title="⚠️ Incomplete provenance: origin not defined for data/calibration.csv">0.883</span>, and <span class="math inline">\(R^2 =\)</span> <span class="ck-value ck-incomplete ck-flagged" data-ck-popover="ck-value-3" data-ck-label="Where 0.963 came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv" title="⚠️ Incomplete provenance: origin not defined for data/calibration.csv">0.963</span>, from <span class="ck-value ck-ok" data-ck-popover="ck-value-4" data-ck-label="Where 400 came from" title="Provenance">400</span> points.</p>
+<p>By result name and key: the RMS error is <span class="ck-value ck-incomplete ck-flagged" data-ck-popover="ck-value-5" data-ck-label="Where 1.43 came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv" title="⚠️ Incomplete provenance: origin not defined for data/calibration.csv">1.43</span>.</p>
+<p>By path and key: the RMS error is <span class="ck-value ck-incomplete ck-flagged" data-ck-popover="ck-value-6" data-ck-label="Where 1.43 came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv" title="⚠️ Incomplete provenance: origin not defined for data/calibration.csv">1.43</span>, and the slope <span class="ck-value ck-incomplete ck-flagged" data-ck-popover="ck-value-7" data-ck-label="Where 2.518 came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv" title="⚠️ Incomplete provenance: origin not defined for data/calibration.csv">2.518</span>.</p>
+<div id="fig-fit" class="quarto-float quarto-figure quarto-figure-center anchored" data-ck-path="figures/fit.png">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/fit.png" class="img-fluid figure-img" data-ck-path="figures/fit.png">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>Figure&nbsp;1: By name.</p>
+</figcaption>
+</figure>
+</div>
+<details class="ck-provenance ck-incomplete" data-ck-path="figures/fit.png"><summary aria-label="Where figures/fit.png came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv">⚠️ Incomplete provenance: origin not defined for data/calibration.csv</summary>
+<pre class="ck-mermaid">flowchart LR
+  s0[["simulate"]]
+  f0("data/params.json")
+  f0 --&gt; s0
+  f1("scripts/simulate.py")
+  f1 --&gt; s0
+  f2("data/raw.csv"):::ok
+  s0 --&gt; f2
+  s1[["fit"]]
+  f3("data/calibration.csv")
+  f3 --&gt; s1
+  f2 --&gt; s1
+  f4("scripts/fit.py")
+  f4 --&gt; s1
+  f5("figures/fit.png"):::ok
+  class f5 target
+  s1 --&gt; f5
+  classDef ok fill:#e6f4ea,stroke:#1e8e3e,color:#1f1f1f
+  classDef stale fill:#fce8e6,stroke:#d93025,color:#1f1f1f
+  classDef waiting fill:#fef7e0,stroke:#f9ab00,color:#1f1f1f
+  classDef target stroke-width:3px</pre>
+<p><strong>Stage</strong> <code data-ck-stage="simulate">simulate</code> (python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit <code>b15dd6d</code></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/params.json" data-ck-path="data/params.json"><code>data/params.json</code></a></td>
+<td>Created by Pete Bachant</td>
+<td>✅ unchanged</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></p>
+<p><strong>Stage</strong> <code data-ck-stage="fit">fit</code> (python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit <code>b15dd6d</code></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#tbl-calibration"><code>data/calibration.csv</code></a></td>
+<td>❔ origin not defined</td>
+<td>✅ unchanged</td>
+</tr>
+<tr class="even">
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></td>
+<td>stage <code data-ck-stage="simulate">simulate</code></td>
+<td>✅ unchanged</td>
+</tr>
+<tr class="odd">
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="#fig-fit"><code>figures/fit.png</code></a></p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it in calkit.yaml with imported_from or created_by, or add the stage that makes it</p>
+</details>
+<div id="fig-sine" class="quarto-float quarto-figure quarto-figure-center anchored" data-ck-path="figures/sine.png">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../../figures/sine.png" class="img-fluid figure-img" data-ck-path="figures/sine.png">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sine-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<p>Figure&nbsp;2: By path.</p>
+</figcaption>
+</figure>
+</div>
+<details class="ck-provenance ck-ok" data-ck-path="figures/sine.png"><summary aria-label="Where figures/sine.png came from: Provenance">Provenance</summary>
+<pre class="ck-mermaid">flowchart LR
+  s0[["notebook-julia"]]
+  f0("Manifest.toml")
+  f0 --&gt; s0
+  f1("figures/sine.png"):::ok
+  class f1 target
+  s0 --&gt; f1
+  classDef ok fill:#e6f4ea,stroke:#1e8e3e,color:#1f1f1f
+  classDef stale fill:#fce8e6,stroke:#d93025,color:#1f1f1f
+  classDef waiting fill:#fef7e0,stroke:#f9ab00,color:#1f1f1f
+  classDef target stroke-width:3px</pre>
+<p><strong>Stage</strong> <code data-ck-stage="notebook-julia">notebook-julia</code> (jupyter-notebook), environment <code>j1</code> (julia)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/d38ed8e6eb7a5d6ac5cc4dff15af0ab19663ad69/notebook-julia.ipynb" data-ck-path="notebook-julia.ipynb"><code>notebook-julia.ipynb</code></a></p>
+<p>Last run 2026-10-28, Darwin arm64, after commit <code>d38ed8e</code></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="https://github.com/petebachant/test-1/blob/d38ed8e6eb7a5d6ac5cc4dff15af0ab19663ad69/Manifest.toml" data-ck-path="Manifest.toml"><code>Manifest.toml</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="#fig-sine"><code>figures/sine.png</code></a></p>
+</details>
+<div id="tbl-calibration" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: By name.
+</figcaption>
+<div aria-describedby="tbl-calibration-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>sensor</th>
+<th>offset</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a</td>
+<td>0.12</td>
+</tr>
+<tr class="even">
+<td>b</td>
+<td>-0.08</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<details class="ck-provenance ck-incomplete" data-ck-path="data/calibration.csv"><summary aria-label="Where data/calibration.csv came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv">⚠️ Incomplete provenance: origin not defined for data/calibration.csv</summary>
+<p>Not made by a stage. Nothing records where it came from.</p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it in calkit.yaml with imported_from or created_by, or add the stage that makes it</p>
+</details>
+<div id="tbl-calibration-path" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-calibration-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: By path.
+</figcaption>
+<div aria-describedby="tbl-calibration-path-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>sensor</th>
+<th>offset</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>a</td>
+<td>0.12</td>
+</tr>
+<tr class="even">
+<td>b</td>
+<td>-0.08</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<details class="ck-provenance ck-incomplete" data-ck-path="data/calibration.csv"><summary aria-label="Where data/calibration.csv came from: ⚠️ Incomplete provenance: origin not defined for data/calibration.csv">⚠️ Incomplete provenance: origin not defined for data/calibration.csv</summary>
+<p>Not made by a stage. Nothing records where it came from.</p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it in calkit.yaml with imported_from or created_by, or add the stage that makes it</p>
+</details>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<div id="ck-value-1" popover="" class="ck-popover" role="dialog" aria-labelledby="ck-value-1-title"><div id="ck-value-1-title">
+<p><code>fit.slope</code> in <a href="https://github.com/petebachant/test-1/blob/bed6392af41d6dc155dd9607ce2fe3bb4e537b95/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+</div>
+<p>⚠️ Incomplete provenance: origin not defined for
+data/calibration.csv</p>
+<pre class="ck-mermaid">flowchart LR
+  s0[["simulate"]]
+  f0("data/params.json")
+  f0 --&gt; s0
+  f1("scripts/simulate.py")
+  f1 --&gt; s0
+  f2("data/raw.csv"):::ok
+  s0 --&gt; f2
+  s1[["fit"]]
+  f3("data/calibration.csv")
+  f3 --&gt; s1
+  f2 --&gt; s1
+  f4("scripts/fit.py")
+  f4 --&gt; s1
+  f5("results/fit.json"):::ok
+  class f5 target
+  s1 --&gt; f5
+  classDef ok fill:#e6f4ea,stroke:#1e8e3e,color:#1f1f1f
+  classDef stale fill:#fce8e6,stroke:#d93025,color:#1f1f1f
+  classDef waiting fill:#fef7e0,stroke:#f9ab00,color:#1f1f1f
+  classDef target stroke-width:3px</pre>
+<p><strong>Stage</strong> <code data-ck-stage="simulate">simulate</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/params.json" data-ck-path="data/params.json"><code>data/params.json</code></a></td>
+<td>Created by Pete Bachant</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></p>
+<p><strong>Stage</strong> <code data-ck-stage="fit">fit</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tbl-calibration"><code>data/calibration.csv</code></a></td>
+<td>❔ origin not defined</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></td>
+<td>stage <code data-ck-stage="simulate">simulate</code></td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it
+in calkit.yaml with imported_from or created_by, or add the stage that
+makes it</p></div>
+<div id="ck-value-2" popover="" class="ck-popover" role="dialog" aria-labelledby="ck-value-2-title"><div id="ck-value-2-title">
+<p><code>fit.intercept</code> in <a href="https://github.com/petebachant/test-1/blob/bed6392af41d6dc155dd9607ce2fe3bb4e537b95/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+</div>
+<p>⚠️ Incomplete provenance: origin not defined for
+data/calibration.csv</p>
+<pre class="ck-mermaid">flowchart LR
+  s0[["simulate"]]
+  f0("data/params.json")
+  f0 --&gt; s0
+  f1("scripts/simulate.py")
+  f1 --&gt; s0
+  f2("data/raw.csv"):::ok
+  s0 --&gt; f2
+  s1[["fit"]]
+  f3("data/calibration.csv")
+  f3 --&gt; s1
+  f2 --&gt; s1
+  f4("scripts/fit.py")
+  f4 --&gt; s1
+  f5("results/fit.json"):::ok
+  class f5 target
+  s1 --&gt; f5
+  classDef ok fill:#e6f4ea,stroke:#1e8e3e,color:#1f1f1f
+  classDef stale fill:#fce8e6,stroke:#d93025,color:#1f1f1f
+  classDef waiting fill:#fef7e0,stroke:#f9ab00,color:#1f1f1f
+  classDef target stroke-width:3px</pre>
+<p><strong>Stage</strong> <code data-ck-stage="simulate">simulate</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/params.json" data-ck-path="data/params.json"><code>data/params.json</code></a></td>
+<td>Created by Pete Bachant</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></p>
+<p><strong>Stage</strong> <code data-ck-stage="fit">fit</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tbl-calibration"><code>data/calibration.csv</code></a></td>
+<td>❔ origin not defined</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></td>
+<td>stage <code data-ck-stage="simulate">simulate</code></td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it
+in calkit.yaml with imported_from or created_by, or add the stage that
+makes it</p></div>
+<div id="ck-value-3" popover="" class="ck-popover" role="dialog" aria-labelledby="ck-value-3-title"><div id="ck-value-3-title">
+<p><code>r2</code> in <a href="https://github.com/petebachant/test-1/blob/bed6392af41d6dc155dd9607ce2fe3bb4e537b95/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+</div>
+<p>⚠️ Incomplete provenance: origin not defined for
+data/calibration.csv</p>
+<pre class="ck-mermaid">flowchart LR
+  s0[["simulate"]]
+  f0("data/params.json")
+  f0 --&gt; s0
+  f1("scripts/simulate.py")
+  f1 --&gt; s0
+  f2("data/raw.csv"):::ok
+  s0 --&gt; f2
+  s1[["fit"]]
+  f3("data/calibration.csv")
+  f3 --&gt; s1
+  f2 --&gt; s1
+  f4("scripts/fit.py")
+  f4 --&gt; s1
+  f5("results/fit.json"):::ok
+  class f5 target
+  s1 --&gt; f5
+  classDef ok fill:#e6f4ea,stroke:#1e8e3e,color:#1f1f1f
+  classDef stale fill:#fce8e6,stroke:#d93025,color:#1f1f1f
+  classDef waiting fill:#fef7e0,stroke:#f9ab00,color:#1f1f1f
+  classDef target stroke-width:3px</pre>
+<p><strong>Stage</strong> <code data-ck-stage="simulate">simulate</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/params.json" data-ck-path="data/params.json"><code>data/params.json</code></a></td>
+<td>Created by Pete Bachant</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></p>
+<p><strong>Stage</strong> <code data-ck-stage="fit">fit</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tbl-calibration"><code>data/calibration.csv</code></a></td>
+<td>❔ origin not defined</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></td>
+<td>stage <code data-ck-stage="simulate">simulate</code></td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it
+in calkit.yaml with imported_from or created_by, or add the stage that
+makes it</p></div>
+<div id="ck-value-4" popover="" class="ck-popover" role="dialog" aria-labelledby="ck-value-4-title"><div id="ck-value-4-title">
+<p><code>n</code> in <a href="https://github.com/petebachant/test-1/blob/bed6392af41d6dc155dd9607ce2fe3bb4e537b95/data/params.json" data-ck-path="data/params.json"><code>data/params.json</code></a></p>
+</div>
+<p>Provenance</p>
+<p>Not made by a stage. Created by Pete Bachant</p></div>
+<div id="ck-value-5" popover="" class="ck-popover" role="dialog" aria-labelledby="ck-value-5-title"><div id="ck-value-5-title">
+<p><code>rmse</code> in <a href="https://github.com/petebachant/test-1/blob/bed6392af41d6dc155dd9607ce2fe3bb4e537b95/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+</div>
+<p>⚠️ Incomplete provenance: origin not defined for
+data/calibration.csv</p>
+<pre class="ck-mermaid">flowchart LR
+  s0[["simulate"]]
+  f0("data/params.json")
+  f0 --&gt; s0
+  f1("scripts/simulate.py")
+  f1 --&gt; s0
+  f2("data/raw.csv"):::ok
+  s0 --&gt; f2
+  s1[["fit"]]
+  f3("data/calibration.csv")
+  f3 --&gt; s1
+  f2 --&gt; s1
+  f4("scripts/fit.py")
+  f4 --&gt; s1
+  f5("results/fit.json"):::ok
+  class f5 target
+  s1 --&gt; f5
+  classDef ok fill:#e6f4ea,stroke:#1e8e3e,color:#1f1f1f
+  classDef stale fill:#fce8e6,stroke:#d93025,color:#1f1f1f
+  classDef waiting fill:#fef7e0,stroke:#f9ab00,color:#1f1f1f
+  classDef target stroke-width:3px</pre>
+<p><strong>Stage</strong> <code data-ck-stage="simulate">simulate</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/params.json" data-ck-path="data/params.json"><code>data/params.json</code></a></td>
+<td>Created by Pete Bachant</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></p>
+<p><strong>Stage</strong> <code data-ck-stage="fit">fit</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tbl-calibration"><code>data/calibration.csv</code></a></td>
+<td>❔ origin not defined</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></td>
+<td>stage <code data-ck-stage="simulate">simulate</code></td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it
+in calkit.yaml with imported_from or created_by, or add the stage that
+makes it</p></div>
+<div id="ck-value-6" popover="" class="ck-popover" role="dialog" aria-labelledby="ck-value-6-title"><div id="ck-value-6-title">
+<p><code>rmse</code> in <a href="https://github.com/petebachant/test-1/blob/bed6392af41d6dc155dd9607ce2fe3bb4e537b95/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+</div>
+<p>⚠️ Incomplete provenance: origin not defined for
+data/calibration.csv</p>
+<pre class="ck-mermaid">flowchart LR
+  s0[["simulate"]]
+  f0("data/params.json")
+  f0 --&gt; s0
+  f1("scripts/simulate.py")
+  f1 --&gt; s0
+  f2("data/raw.csv"):::ok
+  s0 --&gt; f2
+  s1[["fit"]]
+  f3("data/calibration.csv")
+  f3 --&gt; s1
+  f2 --&gt; s1
+  f4("scripts/fit.py")
+  f4 --&gt; s1
+  f5("results/fit.json"):::ok
+  class f5 target
+  s1 --&gt; f5
+  classDef ok fill:#e6f4ea,stroke:#1e8e3e,color:#1f1f1f
+  classDef stale fill:#fce8e6,stroke:#d93025,color:#1f1f1f
+  classDef waiting fill:#fef7e0,stroke:#f9ab00,color:#1f1f1f
+  classDef target stroke-width:3px</pre>
+<p><strong>Stage</strong> <code data-ck-stage="simulate">simulate</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/params.json" data-ck-path="data/params.json"><code>data/params.json</code></a></td>
+<td>Created by Pete Bachant</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></p>
+<p><strong>Stage</strong> <code data-ck-stage="fit">fit</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tbl-calibration"><code>data/calibration.csv</code></a></td>
+<td>❔ origin not defined</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></td>
+<td>stage <code data-ck-stage="simulate">simulate</code></td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it
+in calkit.yaml with imported_from or created_by, or add the stage that
+makes it</p></div>
+<div id="ck-value-7" popover="" class="ck-popover" role="dialog" aria-labelledby="ck-value-7-title"><div id="ck-value-7-title">
+<p><code>fit.slope</code> in <a href="https://github.com/petebachant/test-1/blob/bed6392af41d6dc155dd9607ce2fe3bb4e537b95/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+</div>
+<p>⚠️ Incomplete provenance: origin not defined for
+data/calibration.csv</p>
+<pre class="ck-mermaid">flowchart LR
+  s0[["simulate"]]
+  f0("data/params.json")
+  f0 --&gt; s0
+  f1("scripts/simulate.py")
+  f1 --&gt; s0
+  f2("data/raw.csv"):::ok
+  s0 --&gt; f2
+  s1[["fit"]]
+  f3("data/calibration.csv")
+  f3 --&gt; s1
+  f2 --&gt; s1
+  f4("scripts/fit.py")
+  f4 --&gt; s1
+  f5("results/fit.json"):::ok
+  class f5 target
+  s1 --&gt; f5
+  classDef ok fill:#e6f4ea,stroke:#1e8e3e,color:#1f1f1f
+  classDef stale fill:#fce8e6,stroke:#d93025,color:#1f1f1f
+  classDef waiting fill:#fef7e0,stroke:#f9ab00,color:#1f1f1f
+  classDef target stroke-width:3px</pre>
+<p><strong>Stage</strong> <code data-ck-stage="simulate">simulate</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/params.json" data-ck-path="data/params.json"><code>data/params.json</code></a></td>
+<td>Created by Pete Bachant</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/simulate.py" data-ck-path="scripts/simulate.py"><code>scripts/simulate.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></p>
+<p><strong>Stage</strong> <code data-ck-stage="fit">fit</code>
+(python-script), environment <code>py</code> (uv)</p>
+<p>Runs <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></p>
+<p>Last run 2026-10-29, Darwin arm64, after commit
+<code>b15dd6d</code></p>
+<table>
+<thead>
+<tr>
+<th><strong>Input</strong></th>
+<th><strong>From</strong></th>
+<th><strong>State</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#tbl-calibration"><code>data/calibration.csv</code></a></td>
+<td>❔ origin not defined</td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/data/raw.csv" data-ck-path="data/raw.csv"><code>data/raw.csv</code></a></td>
+<td>stage <code data-ck-stage="simulate">simulate</code></td>
+<td>✅ unchanged</td>
+</tr>
+<tr>
+<td><a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/scripts/fit.py" data-ck-path="scripts/fit.py"><code>scripts/fit.py</code></a></td>
+<td>in Git</td>
+<td>✅ unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>Makes <a href="https://github.com/petebachant/test-1/blob/b15dd6dc0f3cc62569ea3338e261645884eb7047/results/fit.json" data-ck-path="results/fit.json"><code>results/fit.json</code></a></p>
+<p><strong>To fix</strong> <code>data/calibration.csv</code>: record it
+in calkit.yaml with imported_from or created_by, or add the stage that
+makes it</p></div>
+
+
+
+
+</body></html>

@@ -1,0 +1,35 @@
+---
+title: Named and unnamed components in Quarto
+filters:
+  - at: pre-ast
+    path: calkit
+---
+
+By name, as `calkit.yaml` declares it:
+the fit's slope is {{< ckvalue fit-slope .3f >}},
+its intercept {{< ckvalue fit-intercept .3f >}},
+and $R^2 =$ {{< ckvalue r2 .3f >}},
+from {{< ckvalue n-points ,d >}} points.
+
+By result name and key:
+the RMS error is {{< ckvalue fit-results rmse .2f >}}.
+
+By path and key:
+the RMS error is {{< ckvalue results/fit.json rmse .2f >}},
+and the slope {{< ckvalue results/fit.json fit.slope .3f >}}.
+
+::: {#fig-fit .ckfigure src="fit"}
+By name.
+:::
+
+::: {#fig-sine .ckfigure src="figures/sine.png"}
+By path.
+:::
+
+::: {#tbl-calibration .cktable src="calibration"}
+By name.
+:::
+
+::: {#tbl-calibration-path .cktable src="data/calibration.csv"}
+By path.
+:::

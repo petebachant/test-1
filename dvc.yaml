@@ -125,6 +125,75 @@ stages:
           cache: false
     desc: Automatically generated from the 'notebooks-other' stage in
       calkit.yaml. Changes made here will be overwritten.
+  names-latex:
+    cmd: calkit latex build -e tex --no-check names/latex/main.tex
+    deps:
+      - names/latex/main.tex
+      - .calkit/env-locks/tex
+      - results/fit.json
+      - data/params.json
+      - figures/fit.png
+      - figures/sine.png
+      - data/calibration.csv
+      - names/latex/calkit.sty
+      - names/latex/_calkit/values.tex
+    outs:
+      - names/latex/main.pdf
+    desc: Automatically generated from the 'names-latex' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  names-quarto:
+    cmd: calkit quarto render -e _system --no-check names/quarto/names.qmd --to
+      html
+    deps:
+      - names/quarto/names.qmd
+      - figures/fit.png
+      - figures/sine.png
+      - data/calibration.csv
+      - results/fit.json
+      - data/params.json
+    outs: []
+    desc: Automatically generated from the 'names-quarto' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  names-myst:
+    cmd: calkit myst build -e _system --no-check names/myst -- --site
+    deps:
+      - names/myst/myst.yml
+      - names/myst/index.md
+      - figures/fit.png
+      - figures/sine.png
+      - data/calibration.csv
+      - results/fit.json
+      - data/params.json
+    outs:
+      - names/myst/_build/site
+    desc: Automatically generated from the 'names-myst' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  build-slides:
+    cmd: calkit quarto render -e _system --no-check slides/talk.qmd
+    deps:
+      - slides/talk.qmd
+      - figures/fit.png
+      - figures/sine.png
+      - data/calibration.csv
+      - data/params.json
+      - results/fit.json
+    outs: []
+    desc: Automatically generated from the 'build-slides' stage in calkit.yaml.
+      Changes made here will be overwritten.
+  build-poster:
+    cmd: calkit xenv -n typst --no-check -- typst compile --root .
+      poster/poster.typ poster/poster.pdf
+    deps:
+      - poster/poster.typ
+      - pixi.lock
+      - data/params.json
+      - data/calibration.csv
+      - results/fit.json
+      - figures/fit.png
+    outs:
+      - poster/poster.pdf
+    desc: Automatically generated from the 'build-poster' stage in calkit.yaml.
+      Changes made here will be overwritten.
   build-caltech-thesis:
     cmd: calkit latex build -e tex --no-check caltech-thesis/main.tex
     deps:
@@ -155,6 +224,21 @@ stages:
     outs:
       - pubs/test-2-reupped/main.pdf
     desc: Automatically generated from the 'build-pubs-test-2-reupped' stage in
+      calkit.yaml. Changes made here will be overwritten.
+  build-typst-paper:
+    cmd: calkit xenv -n typst --no-check -- typst compile --root .
+      typst-paper/paper.typ typst-paper/paper.pdf
+    deps:
+      - typst-paper/paper.typ
+      - pixi.lock
+      - data/params.json
+      - results/fit.json
+      - figures/fit.png
+      - data/calibration.csv
+      - figures/sine.png
+    outs:
+      - typst-paper/paper.pdf
+    desc: Automatically generated from the 'build-typst-paper' stage in
       calkit.yaml. Changes made here will be overwritten.
   my-markdown/pdf:
     cmd: calkit latex from-markdown docs/my-markdown/main.md -o

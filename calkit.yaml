@@ -33,6 +33,10 @@ environments:
   conda-polars:
     path: environment.yml
     kind: conda
+  typst:
+    kind: pixi
+    path: pixi.toml
+    name: typst
 
 pipeline:
   stages:
@@ -61,6 +65,17 @@ pipeline:
       outputs:
         - path: results/fit.json
           storage: git
+          kind: result
+          name: fit-results
+          title: Least-squares fit
+          description: Slope, intercept, and goodness of fit for the simulated data.
+          values:
+            - name: fit-slope
+              key: fit.slope
+            - name: fit-intercept
+              key: fit.intercept
+            - name: r2
+              key: r2
         - figures/fit.png
         - path: tables/fit.tex
           storage: git
@@ -110,6 +125,28 @@ pipeline:
       outputs:
         - path: results/sup.json
           storage: git
+    names-latex:
+      kind: latex
+      target_path: names/latex/main.tex
+      environment: tex
+    names-quarto:
+      kind: quarto
+      target_path: names/quarto/names.qmd
+      environment: _system
+      to: html
+    names-myst:
+      kind: myst
+      target_path: names/myst
+      environment: _system
+      args: [--site]
+    build-slides:
+      kind: quarto
+      target_path: slides/talk.qmd
+      environment: _system
+    build-poster:
+      kind: typst
+      target_path: poster/poster.typ
+      environment: typst
     my-markdown:
       kind: markdown
       target_path: docs/my-markdown/main.md
@@ -120,7 +157,6 @@ pipeline:
       kind: latex
       environment: tex
       target_path: caltech-thesis/main.tex
-
     build-pubs-test-2-reupped:
       kind: latex
       target_path: pubs/test-2-reupped/main.tex
@@ -130,6 +166,11 @@ pipeline:
         - pubs/test-2-reupped/thing.txt
         - pubs/test-2-reupped/_calkit
         - pubs/test-2-reupped/calkit.sty
+    build-typst-paper:
+      kind: typst
+      target_path: typst-paper/paper.typ
+      environment: typst
+
 publications:
   - path: paper/main.pdf
     title: A paper about things
@@ -152,7 +193,6 @@ publications:
     description: This is my thesis.
     kind: phd-thesis
     stage: build-caltech-thesis
-
   - path: pubs/test-2-reupped/main.pdf
     title: A paper about things
     description:
@@ -161,6 +201,33 @@ publications:
   - path: my-cool-quarto/my-cool-quarto.qmd
     title: My Cool Quarto
     kind: proposal
+  - path: typst-paper/paper.pdf
+    title: Fitting a line to noisy data
+    kind: journal-article
+    stage: build-typst-paper
+  - path: names/latex/main.pdf
+    title: Named and unnamed components in LaTeX
+    kind: conference-paper
+    stage: names-latex
+  - path: names/quarto/names.html
+    title: Named and unnamed components in Quarto
+    kind: blog
+    stage: names-quarto
+
+presentations:
+  - path: slides/talk.html
+    title: Fitting a line to noisy data
+    kind: slides
+    stage: build-slides
+  - path: poster/poster.pdf
+    title: Fitting a line to noisy data
+    kind: poster
+    stage: build-poster
+
+documents:
+  - path: names/myst/index.md
+    title: Named and unnamed components in MyST
+
 showcase:
   - publication: paper/main.pdf
 
@@ -208,13 +275,22 @@ overleaf_sync:
 
   pubs/test-2-reupped:
     url: https://www.overleaf.com/project/6ad24eb5a6adc88e17c8cf58
+
 datasets:
   - path: data/params.json
     title: Simulation parameters
     created_by:
       name: Pete Bachant
       email: petebachant@gmail.com
+
 figures:
+  - path: figures/fit.png
+    name: fit
+    title: Least-squares fit
+    stage: fit
+  - path: figures/sine.png
+    name: sine
+    stage: notebook-julia
   - path: figures/ups2.jpg
     imported_from:
       url: something.net
@@ -260,6 +336,18 @@ figures:
   - path: report/figures/raw_timeseries.png
     imported_from:
       url: ffff
+
+tables:
+  - path: data/calibration.csv
+    name: calibration
+    title: Sensor calibration offsets
+results:
+  - path: data/params.json
+    key: n
+    name: n-points
+  - path: data/params.json
+    key: noise
+    name: noise
 
 releases:
   v0.0.2:
