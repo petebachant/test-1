@@ -15,6 +15,10 @@
 
 = Introduction
 
+// COMMENT id=f4071a28
+//   highlight={text: "comes from those stages' outputs, so it changes whenthey do. Most are shown by the names calkit.yaml gives"}
+//   Pete Bachant <petebachant@gmail.com> (2026-12-16 16:51):
+//     Yeah
 The `simulate` stage draws
 #ckvalue("n-points", format: ",d") points from a line with a
 slope of #ckvalue("data/params.json", "slope", format: ".1f") and an
