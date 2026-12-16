@@ -158,6 +158,9 @@ publications:
     description:
     kind: journal-article
     stage: build-pubs-test-2-reupped
+  - path: my-cool-quarto/my-cool-quarto.qmd
+    title: My Cool Quarto
+    kind: proposal
 showcase:
   - publication: paper/main.pdf
 
@@ -311,6 +314,3 @@ misc:
       url: https://i-forget.net
 subprojects:
   - path: sub1
-documents:
-  - path: my-cool-quarto/my-cool-quarto.qmd
-    title: My Cool Quarto
