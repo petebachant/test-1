@@ -3,6 +3,9 @@
 #set page(width: 24in, height: 36in, margin: 1in)
 #set text(size: 28pt)
 
+// COMMENT id=da89478f
+//   Pete Bachant <petebachant@gmail.com> (2026-12-17 16:41):
+//     sup
 #align(center, text(72pt, weight: "bold")[Fitting a line to noisy data])
 #v(1em)
 
