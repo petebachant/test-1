@@ -478,6 +478,10 @@ stages:
       hash: md5
       md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
       size: 165
+    - path: typst-paper/calkit.typ
+      hash: md5
+      md5: c89e6eedd2b0ec3a663462cadaf0223a
+      size: 26457
     - path: typst-paper/paper.typ
       hash: md5
       md5: a033cbacc6e728a15c99b5ad67422c8b
@@ -485,7 +489,7 @@ stages:
     outs:
     - path: typst-paper/paper.pdf
       hash: md5
-      md5: 7846d9995ab563296ee7f478103feb5e
+      md5: 03ff934eccad31662188dce38847ddf0
       size: 124549
   names-quarto:
     cmd: calkit quarto render -e _system --no-check names/quarto/names.qmd --to 
@@ -644,10 +648,14 @@ stages:
       hash: md5
       md5: eb1973c06c4d2914fe52d538f5775a41
       size: 797
+    - path: poster/calkit.typ
+      hash: md5
+      md5: c89e6eedd2b0ec3a663462cadaf0223a
+      size: 26457
     - path: poster/poster.typ
       hash: md5
-      md5: dfaa0b8bee5082eb8c1a83f95529a889
-      size: 743
+      md5: 3f5a5ab9e6514d271e0d9427460cb12d
+      size: 839
     - path: results/fit.json
       hash: md5
       md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
@@ -655,5 +663,5 @@ stages:
     outs:
     - path: poster/poster.pdf
       hash: md5
-      md5: b2547dc99a2264f4fe1d854cee148c50
+      md5: 2d26b303f1f861434eb0b91d47585473
       size: 60325

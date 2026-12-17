@@ -190,6 +190,7 @@ stages:
       - data/calibration.csv
       - results/fit.json
       - figures/fit.png
+      - poster/calkit.typ
     outs:
       - poster/poster.pdf
     desc: Automatically generated from the 'build-poster' stage in calkit.yaml.
@@ -236,6 +237,7 @@ stages:
       - figures/fit.png
       - data/calibration.csv
       - figures/sine.png
+      - typst-paper/calkit.typ
     outs:
       - typst-paper/paper.pdf
     desc: Automatically generated from the 'build-typst-paper' stage in
