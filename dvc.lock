@@ -18,8 +18,8 @@ stages:
       size: 494
     - path: paper/calkit.sty
       hash: md5
-      md5: aec495c45b2ecd956b9cb2021cc51494
-      size: 19712
+      md5: aa94d547dcea17f6670e1873cd28d364
+      size: 20809
     - path: paper/figures
       hash: md5
       md5: d0b90c0e6a4a259c649b33d12fffcbd4.dir
@@ -422,8 +422,8 @@ stages:
       size: 162
     - path: pubs/test-2-reupped/calkit.sty
       hash: md5
-      md5: aec495c45b2ecd956b9cb2021cc51494
-      size: 19712
+      md5: aa94d547dcea17f6670e1873cd28d364
+      size: 20809
     - path: pubs/test-2-reupped/figures
       hash: md5
       md5: 82323be8c73b39eb98695ce12317e066.dir
@@ -480,12 +480,12 @@ stages:
       size: 165
     - path: typst-paper/paper.typ
       hash: md5
-      md5: 7799e29e1b6631c2c75212cf186d979f
-      size: 2033
+      md5: a033cbacc6e728a15c99b5ad67422c8b
+      size: 2262
     outs:
     - path: typst-paper/paper.pdf
       hash: md5
-      md5: d9b5882c19b0b0a5536f9c7411af124e
+      md5: 7846d9995ab563296ee7f478103feb5e
       size: 124549
   names-quarto:
     cmd: calkit quarto render -e _system --no-check names/quarto/names.qmd --to 
@@ -509,8 +509,8 @@ stages:
       size: 55702
     - path: names/quarto/names.qmd
       hash: md5
-      md5: bfca177b75b0d0650592633324089bf5
-      size: 786
+      md5: 79a0ae8e96ccae4acdacfdc032ef2ca7
+      size: 814
     - path: results/fit.json
       hash: md5
       md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
@@ -536,8 +536,8 @@ stages:
       size: 55702
     - path: names/myst/index.md
       hash: md5
-      md5: 681d22e99d9053d70da3f928b261119d
-      size: 690
+      md5: 6a8c387970a7d5bc0ed14b09bc2e13b8
+      size: 718
     - path: names/myst/myst.yml
       hash: md5
       md5: 6a041bbedd5bdbb7a701f9db6a58e37f
@@ -549,8 +549,8 @@ stages:
     outs:
     - path: names/myst/_build/site
       hash: md5
-      md5: 41688d53e651a34efe8fd0271120dc47.dir
-      size: 239121
+      md5: cc04684aecb472fbf856eb9170843483.dir
+      size: 239149
       nfiles: 10
   names-latex:
     cmd: calkit latex build -e tex --no-check names/latex/main.tex
@@ -578,12 +578,12 @@ stages:
       size: 55702
     - path: names/latex/_calkit/values.tex
       hash: md5
-      md5: 4c09337dccc8a328a1f2fd7a957c25ca
-      size: 1004
+      md5: 27536fde35327aa5ea92d89c9528b3b9
+      size: 1046
     - path: names/latex/calkit.sty
       hash: md5
-      md5: aec495c45b2ecd956b9cb2021cc51494
-      size: 19712
+      md5: aa94d547dcea17f6670e1873cd28d364
+      size: 20809
     - path: names/latex/main.tex
       hash: md5
       md5: 39dbfb80b43ffbe661566610d5802b0f
@@ -622,8 +622,8 @@ stages:
       size: 165
     - path: slides/talk.qmd
       hash: md5
-      md5: fdb1306bfce5997b1deb524950418f5f
-      size: 634
+      md5: 48a0c8118f2c3447e58deea76389d21f
+      size: 662
   build-poster:
     cmd: calkit xenv -n typst --no-check -- typst compile --root . 
       poster/poster.typ poster/poster.pdf

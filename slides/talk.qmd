@@ -8,15 +8,15 @@ filters:
 
 ## Setup
 
-- {{< ckvalue n-points ,d >}} points
-- Noise standard deviation {{< ckvalue noise .1f >}}
+- {{< ckvalue n-points format=,d >}} points
+- Noise standard deviation {{< ckvalue noise format=.1f >}}
 
 ## Fit
 
-Slope {{< ckvalue fit-slope .3f >}} by name,
+Slope {{< ckvalue fit-slope format=.3f >}} by name,
 {{< ckvalue results/fit.json fit.slope .3f >}} by path;
 RMS error {{< ckvalue fit-results rmse .2f >}} by result name,
-$R^2 =$ {{< ckvalue r2 .3f >}}
+$R^2 =$ {{< ckvalue r2 format=.3f >}}
 
 ::: {#fig-fit .ckfigure src="fit"}
 The fit.
