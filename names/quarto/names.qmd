@@ -19,7 +19,7 @@ the RMS error is {{< ckvalue results/fit.json rmse .2f >}},
 and the slope {{< ckvalue results/fit.json fit.slope .3f >}}.
 
 ::: {#fig-fit .ckfigure src="fit"}
-By name.
+This is the figure being integrated by name.
 :::
 
 ::: {#fig-sine .ckfigure src="figures/sine.png"}
