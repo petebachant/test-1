@@ -171,6 +171,12 @@ pipeline:
       target_path: typst-paper/paper.typ
       environment: typst
 
+    myst:
+      kind: markdown
+      target_path: names/myst/index.md
+      environment: _system
+      pdf:
+        environment: _system
 publications:
   - path: paper/main.pdf
     title: A paper about things
