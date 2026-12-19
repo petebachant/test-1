@@ -228,6 +228,8 @@ documents:
   - path: names/myst/index.md
     title: Named and unnamed components in MyST
 
+  - path: docs/some-thing.md
+    title: Some thing
 showcase:
   - publication: paper/main.pdf
 
