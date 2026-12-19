@@ -1,3 +1,6 @@
+// COMMENT id=d69681c6 resolved=true
+//   Pete Bachant <petebachant@gmail.com> (2026-12-17 01:21):
+//     Where does this go?
 #import "calkit.typ": ckvalue, ckfigure, cktable
 
 #set page(width: 24in, height: 36in, margin: 1in)
