@@ -10,3 +10,8 @@ pipeline:
       command: echo sup > lol.txt
       outputs:
         - lol.txt
+presentations:
+  - path: poster-55/main.md
+    title: Poster 55
+    kind: poster
+    description: This is a cool poster.
