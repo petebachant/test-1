@@ -33,7 +33,7 @@ with open("results/fit.json", "w") as f:
     )
 os.makedirs("figures", exist_ok=True)
 fig, ax = plt.subplots(figsize=(5, 3.5))
-ax.scatter(x, y, s=8, alpha=0.5, label="Data")
+ax.scatter(x, y, s=8, alpha=0.5, label="Data", color="orange")
 ax.plot(x, pred, color="C1", label=f"Fit (slope {slope:.2f})")
 ax.set_xlabel("$x$")
 ax.set_ylabel("$y$")

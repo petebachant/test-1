@@ -288,7 +288,7 @@ datasets:
 figures:
   - path: figures/fit.png
     name: fit
-    title: Least-squares fit
+    title: Raw
     stage: fit
   - path: figures/sine.png
     name: sine
