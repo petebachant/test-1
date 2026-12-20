@@ -10,16 +10,16 @@ stages:
       nfiles: 2
     - path: figures/fit.png
       hash: md5
-      md5: be72242c3228aab37875de68fc6b6a9d
-      size: 49404
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     - path: paper/_calkit/values.tex
       hash: md5
       md5: e659a59e73743a5660f8c9f6bf7b43cc
       size: 494
     - path: paper/calkit.sty
       hash: md5
-      md5: aa94d547dcea17f6670e1873cd28d364
-      size: 20809
+      md5: 22df7f824295c9af7489c50486a5103a
+      size: 23121
     - path: paper/figures
       hash: md5
       md5: d0b90c0e6a4a259c649b33d12fffcbd4.dir
@@ -44,8 +44,8 @@ stages:
     outs:
     - path: paper/main.pdf
       hash: md5
-      md5: 03ca4caaa85ea6b5ddb7d32c74bdc4f2
-      size: 149631
+      md5: b0c8cd18cb8dae63fb34e6e10782ed7c
+      size: 146636
   build-paper2:
     cmd: calkit latex build -e tex --no-check paper2/main.tex
     deps:
@@ -104,8 +104,8 @@ stages:
     deps:
     - path: .calkit/envs/py/uv.lock
       hash: md5
-      md5: 071ddf442062fbeed94bad0a00336278
-      size: 185670
+      md5: c3dbcc55186c9e51fc44264ec7962957
+      size: 185607
     - path: .calkit/notebooks/cleaned/notebook.ipynb
       hash: md5
       md5: b3ad45615b899153108e3ba115a424ce
@@ -113,8 +113,8 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/notebook.ipynb
       hash: md5
-      md5: 5a1af41e5fb03c786946075e873c1a82
-      size: 23932
+      md5: 597df54ef1f89854f00582dc7089856e
+      size: 23933
     - path: .calkit/notebooks/html/notebook.html
       hash: md5
       md5: b8500217b15762d42d21f8afe06b4300
@@ -184,8 +184,8 @@ stages:
     deps:
     - path: .calkit/envs/py/uv.lock
       hash: md5
-      md5: 071ddf442062fbeed94bad0a00336278
-      size: 185670
+      md5: c3dbcc55186c9e51fc44264ec7962957
+      size: 185607
     - path: .calkit/notebooks/cleaned/notebooks/other.ipynb
       hash: md5
       md5: a44a058d69f79c5d5b087f76f387e553
@@ -193,8 +193,8 @@ stages:
     outs:
     - path: .calkit/notebooks/executed/notebooks/other.ipynb
       hash: md5
-      md5: e5e34c080b4fdf693f61acd7d03bc9eb
-      size: 2810
+      md5: 69856ca9df9348ebfcb0fcc84751ed8e
+      size: 2809
     - path: .calkit/notebooks/html/notebooks/other.html
       hash: md5
       md5: b7518ae8ea37861724ca7f8cf1e4825e
@@ -310,8 +310,8 @@ stages:
     deps:
     - path: .calkit/envs/py/uv.lock
       hash: md5
-      md5: 071ddf442062fbeed94bad0a00336278
-      size: 185670
+      md5: c3dbcc55186c9e51fc44264ec7962957
+      size: 185607
     - path: data/calibration.csv
       hash: md5
       md5: 2de51fbe43873700ac41bd62c523df21
@@ -322,13 +322,13 @@ stages:
       size: 20009
     - path: scripts/fit.py
       hash: md5
-      md5: 594373df601540688d6fcda0258572df
-      size: 1546
+      md5: 31ef3b214b5d36bba0c66f031f66ed29
+      size: 1562
     outs:
     - path: figures/fit.png
       hash: md5
-      md5: be72242c3228aab37875de68fc6b6a9d
-      size: 49404
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     - path: results/fit.json
       hash: md5
       md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
@@ -380,8 +380,8 @@ stages:
     deps:
     - path: .calkit/envs/py/uv.lock
       hash: md5
-      md5: 071ddf442062fbeed94bad0a00336278
-      size: 185670
+      md5: c3dbcc55186c9e51fc44264ec7962957
+      size: 185607
     - path: data/params.json
       hash: md5
       md5: 180139960d1894efd4263c9d84d443be
@@ -422,8 +422,8 @@ stages:
       size: 162
     - path: pubs/test-2-reupped/calkit.sty
       hash: md5
-      md5: aa94d547dcea17f6670e1873cd28d364
-      size: 20809
+      md5: 22df7f824295c9af7489c50486a5103a
+      size: 23121
     - path: pubs/test-2-reupped/figures
       hash: md5
       md5: 82323be8c73b39eb98695ce12317e066.dir
@@ -464,8 +464,8 @@ stages:
       size: 81
     - path: figures/fit.png
       hash: md5
-      md5: be72242c3228aab37875de68fc6b6a9d
-      size: 49404
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     - path: figures/sine.png
       hash: md5
       md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
@@ -480,8 +480,8 @@ stages:
       size: 165
     - path: typst-paper/calkit.typ
       hash: md5
-      md5: c89e6eedd2b0ec3a663462cadaf0223a
-      size: 26457
+      md5: d77bb1ddce473884317bb8713c31a595
+      size: 27299
     - path: typst-paper/paper.typ
       hash: md5
       md5: a033cbacc6e728a15c99b5ad67422c8b
@@ -489,8 +489,8 @@ stages:
     outs:
     - path: typst-paper/paper.pdf
       hash: md5
-      md5: 03ff934eccad31662188dce38847ddf0
-      size: 124549
+      md5: 2f97c6d48fc54ec694f397a4d3d24d00
+      size: 120869
   names-quarto:
     cmd: calkit quarto render -e _system --no-check names/quarto/names.qmd --to 
       html
@@ -505,16 +505,16 @@ stages:
       size: 81
     - path: figures/fit.png
       hash: md5
-      md5: be72242c3228aab37875de68fc6b6a9d
-      size: 49404
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     - path: figures/sine.png
       hash: md5
       md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
       size: 55702
     - path: names/quarto/names.qmd
       hash: md5
-      md5: 79a0ae8e96ccae4acdacfdc032ef2ca7
-      size: 814
+      md5: d4770076e6eb6124ad86a9665533ed91
+      size: 850
     - path: results/fit.json
       hash: md5
       md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
@@ -532,8 +532,8 @@ stages:
       size: 81
     - path: figures/fit.png
       hash: md5
-      md5: be72242c3228aab37875de68fc6b6a9d
-      size: 49404
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     - path: figures/sine.png
       hash: md5
       md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
@@ -553,8 +553,8 @@ stages:
     outs:
     - path: names/myst/_build/site
       hash: md5
-      md5: cc04684aecb472fbf856eb9170843483.dir
-      size: 239149
+      md5: 4224333d1ba12f438d6f58896a1253fc.dir
+      size: 232590
       nfiles: 10
   names-latex:
     cmd: calkit latex build -e tex --no-check names/latex/main.tex
@@ -574,8 +574,8 @@ stages:
       size: 81
     - path: figures/fit.png
       hash: md5
-      md5: be72242c3228aab37875de68fc6b6a9d
-      size: 49404
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     - path: figures/sine.png
       hash: md5
       md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
@@ -586,8 +586,8 @@ stages:
       size: 1046
     - path: names/latex/calkit.sty
       hash: md5
-      md5: aa94d547dcea17f6670e1873cd28d364
-      size: 20809
+      md5: 22df7f824295c9af7489c50486a5103a
+      size: 23121
     - path: names/latex/main.tex
       hash: md5
       md5: 39dbfb80b43ffbe661566610d5802b0f
@@ -599,8 +599,8 @@ stages:
     outs:
     - path: names/latex/main.pdf
       hash: md5
-      md5: a238a8cc415c90a79a9e447066b2ed1f
-      size: 155042
+      md5: 66dd2b399a848f23c289949a326dab0f
+      size: 152046
   build-slides:
     cmd: calkit quarto render -e _system --no-check slides/talk.qmd
     deps:
@@ -614,8 +614,8 @@ stages:
       size: 81
     - path: figures/fit.png
       hash: md5
-      md5: be72242c3228aab37875de68fc6b6a9d
-      size: 49404
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     - path: figures/sine.png
       hash: md5
       md5: 8911c9825fc37135c6c0f4e9dd5f7a1e
@@ -642,20 +642,20 @@ stages:
       size: 81
     - path: figures/fit.png
       hash: md5
-      md5: be72242c3228aab37875de68fc6b6a9d
-      size: 49404
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     - path: pixi.lock
       hash: md5
       md5: eb1973c06c4d2914fe52d538f5775a41
       size: 797
     - path: poster/calkit.typ
       hash: md5
-      md5: c89e6eedd2b0ec3a663462cadaf0223a
-      size: 26457
+      md5: d77bb1ddce473884317bb8713c31a595
+      size: 27299
     - path: poster/poster.typ
       hash: md5
-      md5: 3f5a5ab9e6514d271e0d9427460cb12d
-      size: 839
+      md5: 008eb3df457cd6e0bba40815b4dfabcd
+      size: 965
     - path: results/fit.json
       hash: md5
       md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
@@ -663,5 +663,5 @@ stages:
     outs:
     - path: poster/poster.pdf
       hash: md5
-      md5: 2d26b303f1f861434eb0b91d47585473
-      size: 60325
+      md5: a6516f99376804002814d98ee3a28737
+      size: 56645

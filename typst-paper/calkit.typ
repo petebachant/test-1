@@ -1,4 +1,4 @@
-// Written by Calkit; changes are overwritten when the pipeline compiles.
+// Written by Calkit 0.55.4; changes are overwritten when the pipeline compiles.
 //
 // Shows values, figures, tables, and files from the project's pipeline in a
 // Typst document, by their paths relative to the project, read each time the
@@ -560,6 +560,17 @@
   parts.join()
 }
 
+// A value formatted, or a compile error saying why it can't be, as Calkit
+// stops a Quarto document rendering, rather than showing ?? for a value
+// that's there, e.g., for an unknown format code
+#let _format_found(value, format, key, path) = {
+  let text = _format_value(value, format)
+  if text == none {
+    panic("Can't format '" + str(key) + "' in '" + path + "' with '" + str(format) + "'")
+  }
+  text
+}
+
 // A value from a results file, or the results file calkit.yaml declares by
 // name, at a dotted key, with a Python format spec, e.g., .3f
 // A value calkit.yaml names, e.g., ckvalue("fit-slope"), or else from a
@@ -571,8 +582,8 @@
   let path = _results_path(source)
   if path in _missing { return _mark(path, "??") }
   let found = _lookup(_load(path), str(key).split("."))
-  let text = if found == none { none } else { _format_value(found.first(), format) }
-  _mark(path, if text == none { "??" } else { text })
+  if found == none { return _mark(path, "??") }
+  _mark(path, _format_found(found.first(), format, key, path))
 }
 
 // A value quoted from a reference, by its citation key and name, from what
@@ -588,8 +599,8 @@
   let path = ".calkit/local/file-parts/calkit.yaml/reference-values/" + file + ".json"
   if path in _missing { return _mark(path, "??") }
   let data = _load(path)
-  let text = if type(data) != dictionary or name not in data { none } else { _format_value(data.at(name), format) }
-  _mark(path, if text == none { "??" } else { text })
+  if type(data) != dictionary or name not in data { return _mark(path, "??") }
+  _mark(path, _format_found(data.at(name), format, name, path))
 }
 
 // An image from the project as a numbered figure
@@ -615,7 +626,7 @@
   let rows = ()
   let pending = none
   for line in read(_path(src)).trim("\u{feff}", at: start).split("\n") {
-    if rows.len() >= n { break }
+    if n != none and rows.len() >= n { break }
     let record = if pending == none { line } else { pending + "\n" + line }
     if calc.odd(record.matches("\"").len()) {
       pending = record
@@ -631,24 +642,36 @@
 }
 
 // A CSV or TSV file from the project as a numbered table, up to rows rows
-// after its header, with short rows filled out
-#let cktable(src, caption: none, rows: 25, header: true, ..args) = {
+// after its header, or all of them with none, with short rows filled out
+// and a note when it's cut short
+#let cktable(src, caption: none, rows: 100, header: true, ..args) = {
   let src = _src("table", src)
   if src in _missing {
     return figure(_mark(src, _placeholder(src)), caption: caption, kind: table, ..args)
   }
   let delimiter = if _extension(src) == "tsv" { "\t" } else { "," }
-  let data = _read_rows(src, delimiter, rows + if header { 1 } else { 0 })
+  let n_head = if header { 1 } else { 0 }
+  // One more than it shows, to tell whether it's cut short
+  let data = _read_rows(src, delimiter, if rows != none { rows + n_head + 1 })
+  let cut = rows != none and data.len() > rows + n_head
+  if cut { data = data.slice(0, rows + n_head) }
   let n = calc.max(1, ..data.map(r => r.len()))
   let data = data.map(r => r + ("",) * (n - r.len()))
   let head = if header and data.len() > 0 { data.at(0) } else { none }
   let body = if head == none { data } else { data.slice(1) }
+  let shown = table(
+    columns: n,
+    ..if head != none { (table.header(..head.map(strong)),) },
+    ..body.flatten(),
+  )
+  if cut {
+    let first = if rows == 1 { "First row of " } else {
+      "First " + str(rows) + " rows of "
+    }
+    shown = stack(spacing: 0.65em, shown, emph(first + src))
+  }
   figure(
-    _mark(src, table(
-      columns: n,
-      ..if head != none { (table.header(..head.map(strong)),) },
-      ..body.flatten(),
-    )),
+    _mark(src, shown),
     caption: caption,
     kind: table,
     ..args,
