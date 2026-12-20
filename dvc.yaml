@@ -246,13 +246,3 @@ stages:
           cache: true
     desc: Automatically generated from the 'my-markdown/pdf' stage in calkit.yaml.
       Changes made here will be overwritten.
-  myst/pdf:
-    cmd: calkit latex from-markdown names/myst/index.md -o names/myst/index.pdf -e
-      _system --no-check
-    deps:
-      - names/myst/index.md
-    outs:
-      - names/myst/index.pdf:
-          cache: true
-    desc: Automatically generated from the 'myst/pdf' stage in calkit.yaml. Changes
-      made here will be overwritten.
