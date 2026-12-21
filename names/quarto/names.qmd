@@ -39,6 +39,7 @@ This is nice.
 And even more here.
 
 Will this add to the PR?
+[>> This doc is kind of good.]{#c-4b9c06a3 author="Peter Bachant" email="pwbachant@gmail.com" date="2026-12-21 12:41"}
 
 ::: {#tbl-calibration-path .cktable src="data/calibration.csv"}
 By path.
