@@ -3,4 +3,4 @@ title: "My Cool Quarto"
 ---
 
 This is a quarto doc.
-Want to work on it with me? Yes, here is a suggested sentence.
+Want to work on it with me? Yes, here is a suggested sentence. And one more.
