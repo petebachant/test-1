@@ -253,3 +253,15 @@ stages:
           cache: true
     desc: Automatically generated from the 'my-markdown/pdf' stage in
       calkit.yaml. Changes made here will be overwritten.
+  docs/pdf:
+    cmd: calkit latex from-markdown docs/google-sync.md -o docs/google-sync.pdf
+      -e tex-2 --no-check
+    deps:
+      - docs/google-sync.md
+      - docs/img/google-sync.md/1.png
+      - .calkit/env-locks/tex-2.json
+    outs:
+      - docs/google-sync.pdf:
+          cache: true
+    desc: Automatically generated from the 'docs/pdf' stage in calkit.yaml.
+      Changes made here will be overwritten.

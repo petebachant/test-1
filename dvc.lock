@@ -27,8 +27,8 @@ stages:
       nfiles: 1
     - path: paper/main.tex
       hash: md5
-      md5: f1e80bac7495a50a197fb0f9d0d1e703
-      size: 2365
+      md5: 604eb1783fbcf91ee39e1f20ef339cef
+      size: 2421
     - path: results/fit.json
       hash: md5
       md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
@@ -44,8 +44,8 @@ stages:
     outs:
     - path: paper/main.pdf
       hash: md5
-      md5: b0c8cd18cb8dae63fb34e6e10782ed7c
-      size: 146636
+      md5: 742d341045d837af2bf92f0e035cca3f
+      size: 146996
   build-paper2:
     cmd: calkit latex build -e tex --no-check paper2/main.tex
     deps:
@@ -61,8 +61,8 @@ stages:
       nfiles: 5
     - path: paper2/main.tex
       hash: md5
-      md5: a154660518b1fb49da2c3432d6eafb68
-      size: 1288
+      md5: d3631e37b6bf3ef89777b3ca29a9cbc6
+      size: 1425
     - path: paper2/thing.txt
       hash: md5
       md5: b130eeb413db6d877a36b1804252ff59
@@ -294,8 +294,8 @@ stages:
       size: 1160
     - path: caltech-thesis/main.tex
       hash: md5
-      md5: 959e39d640d69bb257392c90245a5493
-      size: 5621
+      md5: 17b2d2ceefdcb4caea857ab51bee11d0
+      size: 5718
     - path: caltech-thesis/ownpubs.bib
       hash: md5
       md5: 47351a231347716c8d5e7455ca07281d
@@ -513,8 +513,8 @@ stages:
       size: 55702
     - path: names/quarto/names.qmd
       hash: md5
-      md5: d4770076e6eb6124ad86a9665533ed91
-      size: 850
+      md5: 8190953cb85dc45c92b0ef7f91ab8f0e
+      size: 914
     - path: results/fit.json
       hash: md5
       md5: 3cc43f94f5fb13ecfea613dbd5e3a79b
@@ -665,3 +665,24 @@ stages:
       hash: md5
       md5: a6516f99376804002814d98ee3a28737
       size: 56645
+  docs/pdf:
+    cmd: calkit latex from-markdown docs/google-sync.md -o docs/google-sync.pdf 
+      -e tex-2 --no-check
+    deps:
+    - path: .calkit/env-locks/tex-2.json
+      hash: md5
+      md5: 3933ae56c2c4d13c7b7b28d32a85227e
+      size: 34923
+    - path: docs/google-sync.md
+      hash: md5
+      md5: 68c74f7cd3908787cd01382fa9130209
+      size: 846
+    - path: docs/img/google-sync.md/1.png
+      hash: md5
+      md5: 9ee33779054525d975aa60d7e7762131
+      size: 14600
+    outs:
+    - path: docs/google-sync.pdf
+      hash: md5
+      md5: 780b2e7586b3516231c2bc829b0654b5
+      size: 144453
