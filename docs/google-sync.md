@@ -25,7 +25,7 @@ In between the whole pair.
 
 Another one with ***both***.
 
-A new one with `code` then plain.
+A new one with `code` then plain, edited in Markdown.
 
 ![](img/google-sync.md/1.png)
 
