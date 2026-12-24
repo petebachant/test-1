@@ -37,6 +37,11 @@ environments:
     kind: pixi
     path: pixi.toml
     name: typst
+  tex-2:
+    kind: texlive
+    release: 2025
+    description: TeX Live, installed by Calkit.
+    pandoc: '3.12'
 
 pipeline:
   stages:
@@ -170,6 +175,11 @@ pipeline:
       kind: typst
       target_path: typst-paper/paper.typ
       environment: typst
+    docs:
+      kind: markdown
+      target_path: docs/google-sync.md
+      pdf:
+        environment: tex-2
 publications:
   - path: paper/main.pdf
     title: A paper about things
