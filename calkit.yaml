@@ -403,3 +403,9 @@ misc:
       url: https://i-forget.net
 subprojects:
   - path: sub1
+syncs:
+  - kind: google-docs
+    path: docs/google-sync.md
+    url:
+      https://docs.google.com/document/d/1ofnMxfssRhwUnxxxpcWHaWzQomNiXyoDaO6gZKqv1yA/edit
+    comments: false
