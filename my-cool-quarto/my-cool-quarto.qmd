@@ -6,3 +6,5 @@ title: "My Cool Quarto"
 
 This is a quarto doc.
 Want to work on it with me?
+
+I'm just going to add some stuff myself.
