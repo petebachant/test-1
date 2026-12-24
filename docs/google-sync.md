@@ -21,7 +21,7 @@ This is another good item, edited around
 
 The *closing* paragraph, edited.
 
-In between the whole pair, then synced from the hub.
+In between the whole pair, then synced from the hub twice.
 
 Another one with ***both***.
 
