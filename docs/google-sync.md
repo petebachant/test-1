@@ -36,3 +36,5 @@ A new one with `code` then plain, edited in Markdown, then on GitHub again.
 | last | 2 | *b* | 3 |
 
 After the table, edited in Google Docs.
+
+I added this in Google Docs too.
