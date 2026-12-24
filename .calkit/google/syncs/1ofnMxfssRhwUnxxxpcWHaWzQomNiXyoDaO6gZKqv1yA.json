@@ -1,12 +1,20 @@
 {
   "modified_time": "2026-12-24T16:38:54.041Z",
-  "blob": "765101c74b6a5b7c45df85752e0f0d7075f2d763",
-  "digest": "b1fa8290590d2f58fa3702345b22cacfbad9eadfadc630271474564ad00fd9be",
+  "blob": "ba904af022e2415c2c5fbfb66d4bc864d1a4dfb0",
+  "digest": "87d21d1210e2bf20a9121257f25aa63d4e1edfdb820622d548dead5b97431adc",
   "unsent_comments": {},
   "images": {
+    "../figures/fit.png": {
+      "md5": "e93898e58ae7bebc882bbad913f2a503",
+      "exported": [
+        "data:sha256,57bee4da70a41988080ec89ccf7323543c95dd0fc68e2046b88640166d7b8098"
+      ]
+    },
     "img/google-sync.md/1.png": {
       "md5": "9ee33779054525d975aa60d7e7762131",
-      "exported": []
+      "exported": [
+        "data:sha256,6b0d7933bea4287c39e34249b8a4d3b3d02cf72cd91efc23d3cdc5a0434a9803"
+      ]
     }
   }
 }
