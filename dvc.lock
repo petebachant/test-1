@@ -431,8 +431,8 @@ stages:
       nfiles: 5
     - path: pubs/test-2-reupped/main.tex
       hash: md5
-      md5: 7b55ebcf435eaaed049acc87b2987f69
-      size: 2002
+      md5: 7ed95adb32b1a5621932fa0f285c4f78
+      size: 1995
     - path: pubs/test-2-reupped/thing.txt
       hash: md5
       md5: b130eeb413db6d877a36b1804252ff59
@@ -448,8 +448,8 @@ stages:
     outs:
     - path: pubs/test-2-reupped/main.pdf
       hash: md5
-      md5: 9cdbc2eebf354acea20ad1d05abc7d5a
-      size: 1230782
+      md5: e403490e7a5dc29c8c013b74f73e9478
+      size: 1230554
   build-typst-paper:
     cmd: calkit xenv -n typst --no-check -- typst compile --root . 
       typst-paper/paper.typ typst-paper/paper.pdf
