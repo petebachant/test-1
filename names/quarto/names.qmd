@@ -30,6 +30,10 @@ By path.
 By name.
 :::
 
+I'm going to suggest some new stuff here.
+
+And even more here.
+
 ::: {#tbl-calibration-path .cktable src="data/calibration.csv"}
 By path.
 :::
