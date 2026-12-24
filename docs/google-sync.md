@@ -25,7 +25,7 @@ In between the whole pair, then synced from the hub.
 
 Another one with ***both***.
 
-A new one with `code` then plain, edited in Markdown, then on GitHub.
+A new one with `code` then plain, edited in Markdown, then on GitHub again.
 
 ![](img/google-sync.md/1.png)
 
