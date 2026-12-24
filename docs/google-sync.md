@@ -27,6 +27,10 @@ Another one with ***both***.
 
 A new one with `code` then plain, edited in Markdown, then on GitHub again.
 
+Here's the fit to the simulated data, which the project's pipeline makes:
+
+![Raw data with the least-squares fit.](../figures/fit.png)
+
 ![](img/google-sync.md/1.png)
 
 | sup | no |  |  |
