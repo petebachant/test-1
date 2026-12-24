@@ -21,7 +21,7 @@ This is another good item, edited around
 
 The *closing* paragraph, edited.
 
-In between the whole pair.
+In between the whole pair, says the file.
 
 Another one with ***both***.
 
