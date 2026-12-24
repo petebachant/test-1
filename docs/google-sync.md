@@ -35,4 +35,4 @@ A new one with `code` then plain, edited in Markdown.
 | hehe | 45.1 |  |  |
 | last | 2 | *b* | 3 |
 
-After the table.
+After the table, edited in Google Docs.
