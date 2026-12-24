@@ -10,7 +10,7 @@ This is another good item, edited around
   * Nested ~~struck~~ two  
 * Third with [link](https://calkit.org/a)  
   * Under third  
-    * Under that  
+    * Under  
 * Fourth, edited here  
 1. One  
    1. One a  
