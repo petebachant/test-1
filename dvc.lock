@@ -675,14 +675,18 @@ stages:
       size: 34923
     - path: docs/google-sync.md
       hash: md5
-      md5: 68c74f7cd3908787cd01382fa9130209
-      size: 846
+      md5: 62bdea520ee067143f92454e428f3c91
+      size: 982
     - path: docs/img/google-sync.md/1.png
       hash: md5
       md5: 9ee33779054525d975aa60d7e7762131
       size: 14600
+    - path: figures/fit.png
+      hash: md5
+      md5: e93898e58ae7bebc882bbad913f2a503
+      size: 44937
     outs:
     - path: docs/google-sync.pdf
       hash: md5
-      md5: 780b2e7586b3516231c2bc829b0654b5
-      size: 144453
+      md5: ed04f3f57913c55eabbced9f089ded46
+      size: 179492

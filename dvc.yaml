@@ -258,6 +258,7 @@ stages:
       -e tex-2 --no-check
     deps:
       - docs/google-sync.md
+      - figures/fit.png
       - docs/img/google-sync.md/1.png
       - .calkit/env-locks/tex-2.json
     outs:

@@ -1,5 +1,5 @@
 {
-  "modified_time": "2026-12-24T16:38:54.041Z",
+  "modified_time": "2026-12-24T16:50:43.358Z",
   "blob": "ba904af022e2415c2c5fbfb66d4bc864d1a4dfb0",
   "digest": "87d21d1210e2bf20a9121257f25aa63d4e1edfdb820622d548dead5b97431adc",
   "unsent_comments": {},
@@ -8,13 +8,25 @@
       "md5": "e93898e58ae7bebc882bbad913f2a503",
       "exported": [
         "data:sha256,57bee4da70a41988080ec89ccf7323543c95dd0fc68e2046b88640166d7b8098"
-      ]
+      ],
+      "pixels": null,
+      "size": [
+        480,
+        336
+      ],
+      "look": "fffffff2f2f1f1f1f1f8f8f8fafafafafafafafaf9f6f3edf9f9f9f7f5f4efefeff6f6f6fffffffffdfaffe8c4f8edddf9f9f9fbfbfbfffffffffffffffcf7ffe7c2fff8ebf8f8f8f8f8f8fbfbfbfffffffff5e6ffe5bcfffbf4fffffff8f8f8f9f9f9fbfbfaffefd6ffeac9fffefdfffffffffffff8f8f8fcfcfcfbe9cefff2dcfffffffffffffffffffffffff8f8f8fcfcfcf5f4f1f8f8f8f8f8f8f9f9f9f9f9f9f8f8f8f4f4f4fffffffdfdfdfdfdfdfdfdfdfcfcfcfefefefdfdfdfcfcfc"
     },
     "img/google-sync.md/1.png": {
       "md5": "9ee33779054525d975aa60d7e7762131",
       "exported": [
         "data:sha256,6b0d7933bea4287c39e34249b8a4d3b3d02cf72cd91efc23d3cdc5a0434a9803"
-      ]
+      ],
+      "pixels": null,
+      "size": [
+        480,
+        288
+      ],
+      "look": "f9f9f9edeff1f6f6f6f6f6f6f6f6f6f6f6f6f6f6f6f5f5f5f1f1f1f6f7f7f1f6fafffffffffffffffffffffffffafafaeeeeeef7f7f7fefffff0f6fafefffffffffffffffffafafaefefeff7f7f7fffffffffffff1f6fafdfefefffffffafafaedededf7f7f7fffffffffffffffffff2f7fbfcfdfefafafaf3f3f3f7f7f7fffffffffffffffffffffffff3f8fbf6f8f9ffffffefefefeeeeeeeeeeeeeeeeeee9e9e9ecececeaebecfffffffffffffffffffffffffdfdfdffffffffffffffffff"
     }
   }
 }
