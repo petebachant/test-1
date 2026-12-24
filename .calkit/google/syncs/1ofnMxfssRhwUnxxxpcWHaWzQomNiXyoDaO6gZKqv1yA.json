@@ -1,13 +1,12 @@
 {
-  "modified_time": "2026-12-24T16:15:28.491Z",
+  "modified_time": "2026-12-24T16:38:54.041Z",
   "blob": "765101c74b6a5b7c45df85752e0f0d7075f2d763",
+  "digest": "b1fa8290590d2f58fa3702345b22cacfbad9eadfadc630271474564ad00fd9be",
   "unsent_comments": {},
   "images": {
     "img/google-sync.md/1.png": {
-      "sha256": "6b0d7933bea4287c39e34249b8a4d3b3d02cf72cd91efc23d3cdc5a0434a9803",
-      "exported": [
-        "data:sha256,6b0d7933bea4287c39e34249b8a4d3b3d02cf72cd91efc23d3cdc5a0434a9803"
-      ]
+      "md5": "9ee33779054525d975aa60d7e7762131",
+      "exported": []
     }
   }
 }
