@@ -25,7 +25,7 @@ In between the whole pair, say both.
 
 Another one with ***both***.
 
-A new one with `code` then plain, edited in Markdown.
+A new one with `code` then plain, edited in Markdown, then on GitHub.
 
 ![](img/google-sync.md/1.png)
 
