@@ -11,6 +11,8 @@ its intercept {{< ckvalue fit-intercept format=.3f >}},
 and $R^2 =$ {{< ckvalue r2 format=.3f >}},
 from {{< ckvalue n-points format=,d >}} points.
 
+Yeah let's put this here.
+
 By result name and key:
 the RMS error is {{< ckvalue fit-results rmse .2f >}}.
 
@@ -32,7 +34,12 @@ By name.
 
 I'm going to suggest some new stuff here.
 
+This is nice.
+
 And even more here.
+
+Will this add to the PR?
+[>> This doc is kind of good.]{#c-4b9c06a3 author="Peter Bachant" email="pwbachant@gmail.com" date="2026-12-21 12:41"}
 
 ::: {#tbl-calibration-path .cktable src="data/calibration.csv"}
 By path.
